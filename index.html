@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8bbdca">
+  <title>Melvvion — Personal Space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, .15);
+      --glass-strong: rgba(255, 255, 255, .22);
+      --line: rgba(255, 255, 255, .42);
+      --white: rgba(255, 255, 255, .96);
+      --muted: rgba(255, 255, 255, .82);
+      --shadow: 0 18px 55px rgba(20, 58, 75, .16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      min-height: 100vh;
+      color: var(--white);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #8bbdca;
+      overflow-x: hidden;
+    }
+
+    /* Замени background.jpg на своё фото неба и ветвей */
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(145deg, rgba(15, 49, 65, .08), rgba(29, 80, 105, .18)),
+        url("background.jpg") center center / cover no-repeat;
+      transform: scale(1.02);
+    }
+    .background::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(255,255,255,.30), transparent 34%),
+        radial-gradient(circle at 80% 75%, rgba(125,190,225,.22), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(10,35,55,.17));
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.10) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.48), var(--shadow);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 680px);
+      padding: 13px 19px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 3vw, 25px); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color .25s, text-shadow .25s;
+    }
+    .nav-links a:hover { color: white; text-shadow: 0 0 12px white; }
+
+    .hero {
+      min-height: 100svh;
+      padding: 115px 20px 70px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .hero-inner { animation: rise 1.25s ease both; }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 22px;
+      text-shadow: 0 2px 12px rgba(15,45,60,.25);
+    }
+
+    /* Перламутровая стеклянная надпись */
+    .liquid-title {
+      position: relative;
+      display: inline-block;
+      font-family: "Pacifico", cursive;
+      font-size: clamp(68px, 15vw, 142px);
+      line-height: 1.3;
+      font-weight: 400;
+      letter-spacing: -.045em;
+      background: linear-gradient(
+        145deg,
+        #fff 3%,
+        #dce9ee 18%,
+        #fff 31%,
+        #c5d0ff 48%,
+        #f7d7ed 65%,
+        #fff 82%,
+        #c8f1f3 100%
+      );
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.56);
+      filter:
+        drop-shadow(0 1px 1px rgba(255,255,255,.95))
+        drop-shadow(0 4px 2px rgba(117,143,177,.62))
+        drop-shadow(0 13px 12px rgba(14,44,64,.24));
+      animation: pearl 8s ease-in-out infinite;
+    }
+    .hero-subtitle {
+      margin-top: 16px;
+      font-size: clamp(10px, 2.2vw, 13px);
+      letter-spacing: .38em;
+      font-weight: 400;
+      color: rgba(255,255,255,.94);
+      text-shadow: 0 2px 12px rgba(10,35,50,.35);
+    }
+    .hero-note {
+      margin: 18px auto 0;
+      max-width: 390px;
+      color: rgba(255,255,255,.88);
+      font-size: 14px;
+      line-height: 1.7;
+      text-shadow: 0 2px 12px rgba(10,35,50,.28);
+    }
+    .main-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding: 14px 25px;
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+    .main-button:hover { transform: translateY(-3px); background: var(--glass-strong); }
+    .main-button:active { transform: scale(.97); }
+
+    main { padding: 0 18px 30px; }
+    .section {
+      width: min(100%, 850px);
+      margin: 0 auto 22px;
+      padding: clamp(26px, 5vw, 43px);
+      border-radius: 30px;
+      scroll-margin-top: 100px;
+      animation: rise .8s ease both;
+    }
+    .section-kicker {
+      color: rgba(255,255,255,.72);
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: 9px;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-size: clamp(23px, 4vw, 30px);
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: -.04em;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 12px rgba(20,50,65,.2);
+    }
+    .section > p {
+      max-width: 680px;
+      color: rgba(255,255,255,.91);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 23px;
+    }
+    .project-card {
+      min-height: 125px;
+      padding: 21px;
+      border-radius: 22px;
+      transition: transform .3s, background .3s;
+    }
+    .project-card:hover { transform: translateY(-4px); background: var(--glass-strong); }
+    .project-symbol {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 11px;
+      background: rgba(255,255,255,.13);
+      margin-bottom: 13px;
+      font-size: 15px;
+    }
+    .project-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+    .project-card p { color: rgba(255,255,255,.83); font-size: 12px; line-height: 1.65; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 24px;
+    }
+    .contact-button {
+      position: relative;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 17px;
+      border-radius: 21px;
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.43);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.5), 0 8px 25px rgba(20,70,100,.10);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      transition: transform .28s, background .28s, box-shadow .28s;
+      overflow: hidden;
+    }
+    .contact-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,.18), transparent 48%, rgba(255,255,255,.08));
+      pointer-events: none;
+    }
+    .contact-button:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.25);
+      box-shadow: inset 0 1px 3px rgba(255,255,255,.7), 0 13px 30px rgba(20,70,100,.17);
+    }
+    .contact-button:active { transform: scale(.97); }
+    .contact-icon {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,.42);
+      background: rgba(255,255,255,.17);
+      font-size: 17px;
+    }
+    .contact-copy { position: relative; z-index: 1; min-width: 0; }
+    .contact-copy strong { display: block; font-size: 13px; font-weight: 600; }
+    .contact-copy small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255,255,255,.76);
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+    .arrow { position: relative; z-index: 1; margin-left: auto; opacity: .8; font-size: 16px; }
+
+    footer {
+      padding: 27px 15px 35px;
+      text-align: center;
+      color: rgba(255,255,255,.78);
+      font-size: 10px;
+      letter-spacing: .13em;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pearl {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { top: 12px; padding: 12px 14px; }
+      .brand { font-size: 11px; }
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: 10px; }
+      .hero { min-height: 92svh; }
+      .project-grid, .contact-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .project-card { padding: 16px; min-height: 130px; }
+      .contact-button { padding: 12px 10px; gap: 9px; min-height: 65px; }
+      .contact-icon { width: 31px; height: 31px; flex-basis: 31px; border-radius: 11px; }
+      .contact-copy strong { font-size: 11px; }
+      .contact-copy small { font-size: 9px; }
+      .arrow { display: none; }
+    }
+    @media (max-width: 350px) {
+      .nav-links { gap: 7px; }
+      .nav-links a { font-size: 9px; }
+      .contact-button { gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background" aria-hidden="true"></div>
+
+  <nav class="topbar glass" aria-label="Основная навигация">
+    <a class="brand" href="#home">MELVVION</a>
+    <div class="nav-links">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">A little space on the internet</div>
+      <h1 class="liquid-title">Hello.</h1>
+      <p class="hero-subtitle">WELCOME TO MY WORLD</p>
+      <p class="hero-note">Идеи, творчество, музыка и всё, что вдохновляет двигаться дальше.</p>
+      <a class="main-button glass" href="#about">Discover more <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section glass" id="about">
+      <div class="section-kicker">01 / Introduction</div>
+      <h2>Обо мне</h2>
+      <p>
+        Привет! Это моё небольшое цифровое пространство.
+        Здесь собраны мои интересы, творческие идеи и проекты.
+        Люблю пробовать новое, создавать и превращать задумки в реальные вещи.
+      </p>
+    </section>
+
+    <section class="section glass" id="projects">
+      <div class="section-kicker">02 / What I do</div>
+      <h2>Мои интересы</h2>
+      <p>Несколько направлений, которыми я увлекаюсь и в которых хочу развиваться.</p>
+
+      <div class="project-grid">
+        <article class="project-card glass">
+          <span class="project-symbol" aria-hidden="true">✦</span>
+          <h3>Creative</h3>
+          <p>Дизайн, визуальные идеи и творчество.</p>
+        </article>
+        <article class="project-card glass">
+          <span class="project-symbol" aria-hidden="true">♫</span>
+          <h3>Music</h3>
+          <p>Музыка, гитара и вдохновение.</p>
+        </article>
+        <article class="project-card glass">
+          <span class="project-symbol" aria-hidden="true">◇</span>
+          <h3>Business</h3>
+          <p>Собственные проекты и предпринимательство.</p>
+        </article>
+        <article class="project-card glass">
+          <span class="project-symbol" aria-hidden="true">↗</span>
+          <h3>My journey</h3>
+          <p>Развитие, новые цели и достижения.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section glass" id="contacts">
+      <div class="section-kicker">03 / Say hello</div>
+      <h2>Let's connect.</h2>
+      <p>Найди меня в социальных сетях или напиши на почту.</p>
+
+      <div class="contact-grid">
+        <a class="contact-button" href="https://www.instagram.com/erfian.aa?fqnt=cjlkNzdqeXBhdW51" target="_blank" rel="noopener noreferrer" aria-label="Открыть Instagram">
+          <span class="contact-icon" aria-hidden="true">◎</span>
+          <span class="contact-copy"><strong>Instagram</strong><small>@erfian.aa</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="contact-button" href="https://t.me/meellviin" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал">
+          <span class="contact-icon" aria-hidden="true">➤</span>
+          <span class="contact-copy"><strong>Telegram</strong><small>@meellviin</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="contact-button" href="https://www.tiktok.com/@melvvion" target="_blank" rel="noopener noreferrer" aria-label="Открыть TikTok">
+          <span class="contact-icon" aria-hidden="true">♪</span>
+          <span class="contact-copy"><strong>TikTok</strong><small>@melvvion</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="contact-button" href="mailto:melvvion@gmail.com" aria-label="Написать на Email">
+          <span class="contact-icon" aria-hidden="true">✉</span>
+          <span class="contact-copy"><strong>Email</strong><small>melvvion@gmail.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>MADE WITH CARE · 2026</footer>
+</body>
+</html>
